@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy Birthday Mila 🤍</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Poppins, sans-serif;
+        background: linear-gradient(135deg, #04070f, #10172d, #19123b, #0b1120);
+        color: #fff;
+        overflow: hidden;
+      }
+      .page {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: 0.7s;
+        padding: 20px;
+      }
+      .page.active {
+        opacity: 1;
+        transform: translateX(0);
+        z-index: 5;
+      }
+      .card {
+        max-width: 860px;
+        width: 95%;
+        background: rgba(17, 24, 39, 0.78);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+        text-align: center;
+      }
+      h1 {
+        font:
+          68px "Great Vibes",
+          cursive;
+      }
+      h2 {
+        margin: 12px 0 22px;
+      }
+      p {
+        font-size: 18px;
+        line-height: 1.9;
+      }
+      button {
+        padding: 13px 28px;
+        margin: 10px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #7c3aed, #ec4899);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+      #envelope {
+        font-size: 110px;
+        cursor: pointer;
+        transition: 0.4s;
+      }
+      #envelope:hover {
+        transform: scale(1.08) rotate(-5deg);
+      }
+      #typing::after {
+        content: "|";
+        animation: blink 0.8s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .float {
+        position: fixed;
+        pointer-events: none;
+        animation: rise linear forwards;
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(110vh);
+        }
+        to {
+          transform: translateY(-20vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .photo {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .polaroid {
+        width: 160px;
+        height: 190px;
+        background: #fff;
+        color: #222;
+        border-radius: 8px;
+        padding: 8px;
+        transform: rotate(-4deg);
+      }
+      .polaroid img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .polaroid small {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+      .polaroid:nth-child(2) {
+        transform: rotate(5deg);
+      }
+      .polaroid:nth-child(3) {
+        transform: rotate(-8deg);
+      }
+      .img {
+        height: 140px;
+        border-radius: 5px;
+        background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+      }
+      small {
+        color: #d1d5db;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page active" id="p1">
+      <div class="card">
+        <div id="envelope">💌</div>
+        <h1>Happy Birthday</h1>
+        <h2>Untuk Mila 🤍</h2>
+        <p>
+          Aku punya hadiah kecil berupa beberapa halaman yang ingin kamu baca.
+        </p>
+        <button onclick="go(2)">Buka Hadiah 🎁</button>
+      </div>
+    </div>
+
+    <div class="page" id="p2">
+      <div class="card">
+        <h1>Dear Mila</h1>
+        <p id="typing"></p>
+        <button onclick="go(1)">⬅ Kembali</button>
+        <button onclick="go(3)">Lanjut ➜</button>
+      </div>
+    </div>
+
+    <div class="page" id="p3">
+      <div class="card">
+        <h1>Album Kenangan</h1>
+        <p>Tempatkan foto-foto favoritmu di sini nanti.</p>
+        <div class="photo">
+          <div class="polaroid">
+            <img src="gambar 1.jpeg" alt="Foto 1" />
+            <small>✨ Beautiful Moment</small>
+          </div>
+
+          <div class="polaroid">
+            <img src="gambar 2.jpeg" alt="Foto 2" />
+            <small>🤍 Smile</small>
+          </div>
+
+          <div class="polaroid">
+            <img src="gambar 3.jpeg" alt="Foto 3" />
+            <small>🌸 Happy Day</small>
+          </div>
+        </div>
+        <button onclick="go(2)">⬅ Back</button>
+        <button onclick="go(4)">Next ➜</button>
+      </div>
+    </div>
+
+    <div class="page" id="p4">
+      <div class="card">
+        <h1>Untukmu ✨</h1>
+        <p>
+          Semoga di usiamu yang baru, setiap langkahmu dipenuhi kebahagiaan,
+          kesehatan, dan orang-orang yang tulus menyayangimu. Jangan pernah
+          berhenti mengejar impianmu, karena kamu pantas mendapatkan semua hal
+          baik yang sedang menunggumu.
+        </p>
+        <button onclick="go(3)">⬅ Back</button>
+        <button onclick="go(5)">Next ➜</button>
+      </div>
+    </div>
+
+    <div class="page" id="p5">
+      <div class="card">
+        <h1>Satu Pesan Terakhir 🤍</h1>
+        <p>
+          Terima kasih sudah menjadi seseorang yang, tanpa sadar, membuat
+          hari-hariku terasa sedikit lebih berwarna. Semoga senyummu selalu
+          menjadi alasan datangnya kebahagiaan.
+        </p>
+        <button onclick="go(4)">⬅ Back</button>
+        <button onclick="go(6)">Lihat Surprise 🎉</button>
+      </div>
+    </div>
+
+    <div class="page" id="p6">
+      <div class="card">
+        <h1>Happy Birthday Mila 🎂</h1>
+        <p>
+          <b>Selamat ulang tahun.</b><br />Semoga semua doa baikmu dikabulkan,
+          perjalananmu dimudahkan, dan tahun ini dipenuhi cerita indah yang akan
+          selalu kamu kenang.
+        </p>
+        <h2>With warm wishes,<br />— Dayat 🤍</h2>
+        <button onclick="surprise()">🎆 Rayakan!</button>
+        <button onclick="go(1)">🔄 Ulangi</button>
+      </div>
+    </div>
+    <audio id="bgMusic" preload="auto" loop>
+      <source src="hbd.mp3" type="audio/mpeg" />
+    </audio>
+    <script>
+      const msg = `Hari ini adalah hari spesialmu.
+      Di antara banyaknya orang yang akan mengucapkan selamat, izinkan aku menjadi salah satunya.
+
+      Semoga setiap doa menemukan jalannya untuk menjadi kenyataan. Terima kasih sudah menjadi seseorang yang baik, sederhana, dan tanpa sadar membuat dunia terasa sedikit lebih indah.`;
+      let i = 0;
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.4;
+
+      let musicStarted = false;
+      (function type() {
+        const el = document.getElementById("typing");
+        if (!el) return;
+        if (i < msg.length) {
+          el.innerHTML += msg.charAt(i++);
+          setTimeout(type, 28);
+        }
+      })();
+      function go(n) {
+        // Musik mulai saat pertama kali tombol ditekan
+        if (!musicStarted) {
+          music
+            .play()
+            .then(() => {
+              musicStarted = true;
+            })
+            .catch((err) => {
+              console.log("Audio gagal diputar:", err);
+            });
+        }
+
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        document.getElementById("p" + n).classList.add("active");
+      }
+      function particle() {
+        let d = document.createElement("div");
+        d.className = "float";
+        d.innerHTML = Math.random() > 0.5 ? "🤍" : "✨";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.fontSize = 18 + Math.random() * 20 + "px";
+        d.style.animationDuration = 4 + Math.random() * 5 + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 9000);
+      }
+      setInterval(particle, 300);
+      function surprise() {
+        for (let j = 0; j < 180; j++) setTimeout(particle, j * 18);
+        alert("🎉 Happy Birthday Mila! Semoga selalu bahagia 🤍");
+      }
+    </script>
+  </body>
+</html>
